@@ -508,10 +508,11 @@ nav.links a{white-space:nowrap}
         <p class="nt-q">What does your cluster use the technology it already has for?</p>
         <form class="nt-sub" id="sub" novalidate>
           <b>Download the full text (PDF), with the six possibilities for action</b>
+          <div class="nt-row nt-extra"><input id="sub-nome" type="text" placeholder="Your name (optional)" autocomplete="name" aria-label="Your name (optional)" maxlength="120"><input id="sub-org" type="text" placeholder="Your organisation (optional)" autocomplete="organization" aria-label="Your organisation (optional)" maxlength="160"></div>
           <div class="nt-row"><input id="sub-email" type="email" placeholder="Your email address" autocomplete="email" aria-label="Email address"><button class="btn btn-primary" type="submit">Get the PDF</button></div>
           <input class="nt-hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <label class="nt-ok"><input id="sub-ok" type="checkbox"> I agree that FuturAct may use my email to send me this material and let me know about upcoming Cuadernos de Córdoba publications. I can unsubscribe at any time.</label>
-          <p class="nt-lgpd">We process your data under Brazil's data protection law (LGPD, Law 13,709/2018), based on your consent. We keep only your email, language and sign-up date, in services contracted by FuturAct, and never sell or share them with third parties. To access, correct or delete your data, or withdraw consent, write to <a href="mailto:hello@futuract.co">hello@futuract.co</a>.</p>
+          <label class="nt-ok"><input id="sub-ok" type="checkbox"> I agree that FuturAct may use my data to send me this material and other FuturAct content and news. I can unsubscribe at any time.</label>
+          <p class="nt-lgpd">We process your data under Brazil's data protection law (LGPD, Law 13,709/2018), based on your consent. We keep your email, your name and organisation (if provided), language and sign-up date, in services contracted by FuturAct, and never sell or share them with third parties. To access, correct or delete your data, or withdraw consent, write to <a href="mailto:hello@futuract.co">hello@futuract.co</a>.</p>
           <p class="nt-msg" id="sub-msg" aria-live="polite"></p>
           <a id="sub-pdf" href="FuturAct_Cuadernos-de-Cordoba_Reflections-4_From-tool-to-transformation.pdf" download hidden>Download the PDF</a>
         </form>
@@ -533,7 +534,7 @@ nav.links a{white-space:nowrap}
 (function(){
   var FN="https://wrfangrxkpmunctkfhys.supabase.co/functions/v1/enviar-pdf", KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndyZmFuZ3J4a3BtdW5jdGtmaHlzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMxMzQzNDQsImV4cCI6MjEwODcxMDM0NH0.Woir6464bvqtfWEHVP4geoHO8J9Vzlx_uAx19720GF8", T={"ok": "Done. We have sent the PDF to your inbox. If you do not see it in a few minutes, check your spam folder.", "bad": "Please check the email address.", "cons": "Tick the consent box to receive the PDF.", "err": "We could not send the email right now. You can download the PDF here:", "off": "No connection. Please try again.", "sending": "Sending…", "link": "Download the PDF", "tela": "Done, thank you. Your PDF download has started. If it did not, use this link:", "pdf": "FuturAct_Cuadernos-de-Cordoba_Reflections-4_From-tool-to-transformation.pdf"};
   var f=document.getElementById('sub'); if(!f) return;
-  function baixa(msg){var a=document.getElementById('sub-pdf');msg.textContent=T.tela+' ';a.hidden=false;f.querySelector('.nt-row').hidden=true;f.querySelector('.nt-ok').hidden=true;a.click()}
+  function baixa(msg){var a=document.getElementById('sub-pdf');msg.textContent=T.tela+' ';a.hidden=false;f.querySelectorAll('.nt-row').forEach(function(x){x.hidden=true});f.querySelector('.nt-ok').hidden=true;a.click()}
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var em=document.getElementById('sub-email').value.trim(), ok=document.getElementById('sub-ok').checked, m=document.getElementById('sub-msg'), b=f.querySelector('button'), hp=f.querySelector('input[name=site]').value;
@@ -541,7 +542,7 @@ nav.links a{white-space:nowrap}
     if(!ok){m.textContent=T.cons;return}
     b.disabled=true; m.textContent=T.sending;
     fetch(FN,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},
-      body:JSON.stringify({email:em,origem:"reflexiones-4",idioma:"en",consentimento:true,site:hp})})
+      body:JSON.stringify({email:em,nome:document.getElementById('sub-nome').value.trim(),organizacao:document.getElementById('sub-org').value.trim(),origem:"reflexiones-4",idioma:"en",consentimento:true,site:hp})})
     .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {s:r.status,j:j}})})
     .then(function(x){ if(x.s===400&&(x.j.erro==='email'||x.j.erro==='consentimento')){m.textContent=T.bad;b.disabled=false} else baixa(m) })
     .catch(function(){baixa(m)});

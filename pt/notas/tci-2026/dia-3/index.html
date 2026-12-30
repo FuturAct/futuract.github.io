@@ -347,6 +347,7 @@ footer.site .spaced{letter-spacing:.2em;font-size:.75rem}
 .nt-row .btn{padding:11px 18px}
 .nt-ok{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;color:var(--muted);line-height:1.45}
 .nt-ok input{margin-top:3px;accent-color:var(--ultramar)}
+.nt-lgpd{margin:0;font-size:.75rem;line-height:1.5;color:var(--muted)} .nt-lgpd a{color:var(--ultramar)}
 .nt-msg{margin:0;font-size:.9rem;font-weight:600;color:var(--indigo);min-height:1.2em}
 .nt-follow{font-size:.95rem;color:var(--muted);margin:0}
 .nt-follow a{color:var(--ultramar);font-weight:600}
@@ -511,8 +512,10 @@ nav.links a{white-space:nowrap}
         <p class="nt-q">O seu programa financia projetos ou relações?</p>
         <form class="nt-sub" id="sub" novalidate>
           <b>Receba as Reflexões dos Cuadernos de Córdoba</b>
+          <div class="nt-row nt-extra"><input id="sub-nome" type="text" placeholder="Seu nome (opcional)" autocomplete="name" aria-label="Seu nome (opcional)" maxlength="120"><input id="sub-org" type="text" placeholder="Sua organização (opcional)" autocomplete="organization" aria-label="Sua organização (opcional)" maxlength="160"></div>
           <div class="nt-row"><input id="sub-email" type="email" placeholder="Seu e-mail" autocomplete="email" aria-label="E-mail"><button class="btn btn-primary" type="submit">Quero receber</button></div>
-          <label class="nt-ok"><input id="sub-ok" type="checkbox"> Aceito receber e-mails da FuturAct sobre os Cuadernos de Córdoba e as suas Reflexões. Posso cancelar quando quiser.</label>
+          <label class="nt-ok"><input id="sub-ok" type="checkbox"> Concordo que a FuturAct use meus dados para enviar os Cuadernos de Córdoba e outros conteúdos e novidades da FuturAct. Posso cancelar quando quiser.</label>
+          <p class="nt-lgpd">Tratamos seus dados conforme a LGPD (Lei 13.709/2018), com base no seu consentimento. Guardamos o e-mail, o nome e a organização (se informados), a língua e a data da inscrição, em serviços contratados pela FuturAct, sem venda nem compartilhamento com terceiros. Para acessar, corrigir ou excluir seus dados, ou retirar o consentimento, escreva para <a href="mailto:hello@futuract.co">hello@futuract.co</a>.</p>
           <p class="nt-msg" id="sub-msg" aria-live="polite"></p>
         </form>
         <p class="nt-follow">Continue lendo: <a href="../dia-4/">dia 4 dos Cuadernos de Córdoba</a>. Ou siga a <a href="https://www.linkedin.com/company/145370899" target="_blank" rel="noopener">FuturAct no LinkedIn</a>.</p>
@@ -541,8 +544,8 @@ nav.links a{white-space:nowrap}
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){m.textContent=T.bad;return}
     if(!ok){m.textContent=T.cons;return}
     b.disabled=true; m.textContent=T.sending;
-    fetch(URL,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({email:em,origem:'cuaderno',idioma:'pt',consentimento:true})})
-    .then(function(r){ if(r.status===201||r.status===409){m.textContent=T.ok;f.querySelector('.nt-row').hidden=true;f.querySelector('.nt-ok').hidden=true} else {m.textContent=T.err;b.disabled=false} })
+    fetch(URL,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({email:em,nome:document.getElementById('sub-nome').value.trim()||null,organizacao:document.getElementById('sub-org').value.trim()||null,origem:'cuaderno',idioma:'pt',consentimento:true})})
+    .then(function(r){ if(r.status===201||r.status===409){m.textContent=T.ok;f.querySelectorAll('.nt-row').forEach(function(x){x.hidden=true});f.querySelector('.nt-ok').hidden=true} else {m.textContent=T.err;b.disabled=false} })
     .catch(function(){m.textContent=T.off;b.disabled=false});
   });
 })();
